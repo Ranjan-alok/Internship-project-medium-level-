@@ -1,0 +1,142 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library Management System</title>
+    <link rel="stylesheet" href="day7_2.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="logo">📚 LibraryHub</div>
+
+        <nav class="navbar">
+            <a href="#home">Home</a>
+            <a href="#books">Books</a>
+            <a href="#categories">Categories</a>
+            <a href="#about">About</a>
+        </nav>
+
+        <a href="#books" class="login-btn">Explore Books</a>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Welcome to Your Digital Library</h1>
+            <p>
+                Discover, explore, and manage your favorite books
+                in one convenient place.
+            </p>
+            <a href="#books" class="primary-btn">Explore Collection</a>
+        </div>
+    </section>
+
+    <!-- Statistics -->
+    <section class="stats">
+        <div class="stat-card">
+            <h2>5,000+</h2>
+            <p>Total Books</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>1,200+</h2>
+            <p>Members</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>350+</h2>
+            <p>Authors</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>25+</h2>
+            <p>Categories</p>
+        </div>
+    </section>
+
+    <!-- Search Section -->
+    <section class="search-section">
+        <h2>Find Your Favorite Book</h2>
+        <form class="search-box" action="#books">
+            <input type="search" placeholder="Search books, authors...">
+            <button type="submit">Search</button>
+        </form>
+    </section>
+
+    <!-- Categories -->
+    <section class="categories" id="categories">
+        <h2>Book Categories</h2>
+
+        <div class="category-list">
+            <div class="category">📖 Fiction</div>
+            <div class="category">🔬 Science</div>
+            <div class="category">💻 Technology</div>
+            <div class="category">📜 History</div>
+            <div class="category">🎨 Arts</div>
+        </div>
+    </section>
+
+    <!-- Books Section -->
+    <section class="books-section" id="books">
+        <h2>Popular Books</h2>
+
+        <div class="book-container">
+
+            <article class="book-card">
+                <div class="book-cover cover-one">📕</div>
+                <h3>The Great Gatsby</h3>
+                <p>Author: F. Scott Fitzgerald</p>
+                <span class="available">Available</span>
+                <a href="#about" class="book-btn">View Details</a>
+            </article>
+
+            <article class="book-card">
+                <div class="book-cover cover-two">📘</div>
+                <h3>Atomic Habits</h3>
+                <p>Author: James Clear</p>
+                <span class="available">Available</span>
+                <a href="#about" class="book-btn">View Details</a>
+            </article>
+
+            <article class="book-card">
+                <div class="book-cover cover-three">📗</div>
+                <h3>Clean Code</h3>
+                <p>Author: Robert C. Martin</p>
+                <span class="unavailable">Borrowed</span>
+                <a href="#about" class="book-btn">View Details</a>
+            </article>
+
+            <article class="book-card">
+                <div class="book-cover cover-four">📙</div>
+                <h3>Rich Dad Poor Dad</h3>
+                <p>Author: Robert Kiyosaki</p>
+                <span class="available">Available</span>
+                <a href="#about" class="book-btn">View Details</a>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <h2>About Our Library</h2>
+        <p>
+            Our Library Management System provides a simple and
+            organized way to explore books and library resources.
+            It is designed with a responsive, mobile-first interface
+            for a comfortable experience on all devices.
+        </p>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>© 2026 LibraryHub | Library Management System</p>
+        <p>Designed for Mobile, Tablet and Desktop</p>
+    </footer>
+
+</body>
+</html>
