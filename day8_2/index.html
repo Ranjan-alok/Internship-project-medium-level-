@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#17324d">
+  <meta name="description" content="Accessible library discovery and collection browser.">
+  <title>Library Management System | Accessible Collection</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="header">
+    <p class="eyebrow">DAY 8 · WEB ACCESSIBILITY</p>
+    <h1>📚 Library Management System</h1>
+    <p>Discover, search, and explore the collection.</p>
+  </header>
+
+  <main class="container" id="main-content">
+    <div class="intro">
+      <h2>Library workspace</h2>
+      <p>Use the tabs to browse the collection or review accessibility information.</p>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="Library sections">
+      <button class="tab" id="tab-browse" type="button" role="tab" aria-selected="true" aria-controls="panel-browse" tabindex="0">Browse collection</button>
+      <button class="tab" id="tab-accessibility" type="button" role="tab" aria-selected="false" aria-controls="panel-accessibility" tabindex="-1">Accessibility guide</button>
+    </div>
+
+    <section id="panel-browse" class="tab-panel" role="tabpanel" aria-labelledby="tab-browse" tabindex="0">
+      <section class="search-section" aria-labelledby="search-heading">
+        <h2 id="search-heading">Explore collection</h2>
+        <form id="searchForm" class="search-box" novalidate>
+          <label class="sr-only" for="searchInput">Search collection by title or keyword</label>
+          <input type="search" id="searchInput" name="search" placeholder="Search the collection..." maxlength="100" autocomplete="off" aria-describedby="search-help">
+          <p id="search-help" class="field-help">Enter a keyword (up to 100 characters), or leave empty to show all records.</p>
+          <button id="searchBtn" type="submit">Search</button>
+          <button id="resetBtn" class="button-secondary" type="button">Reset</button>
+        </form>
+      </section>
+
+      <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+      <p id="resultsSummary" class="results-summary" role="status" aria-live="polite">Loading collection…</p>
+      <div id="loadingContainer" class="card-container" aria-hidden="true"></div>
+      <section aria-labelledby="collection-heading">
+        <h2 id="collection-heading">Available collection</h2>
+        <div id="cardContainer" class="card-container" aria-label="Collection results"></div>
+      </section>
+    </section>
+
+    <section id="panel-accessibility" class="tab-panel" role="tabpanel" aria-labelledby="tab-accessibility" tabindex="0" hidden>
+      <h2>Accessibility guide</h2>
+      <p>This interface is designed to support keyboard, screen-reader, and low-vision users.</p>
+      <ul class="guide-list">
+        <li><strong>Keyboard:</strong> use Tab to move between controls; use Left/Right Arrow keys to move between tabs.</li>
+        <li><strong>Visible focus:</strong> focused controls have a high-contrast outline.</li>
+        <li><strong>Screen readers:</strong> form fields have labels, tabs expose their state, and result updates are announced.</li>
+        <li><strong>Motion:</strong> animations are reduced when your operating system requests reduced motion.</li>
+        <li><strong>Contrast:</strong> text and controls use a dark-on-light palette with clear boundaries.</li>
+      </ul>
+      <p class="note">Automated Lighthouse checks are configured in <code>lighthouserc.json</code>. Automated scores are useful signals, but manual keyboard and screen-reader testing is still required.</p>
+    </section>
+  </main>
+
+  <footer><p>Library Management System · Day 8 Accessibility Audit</p></footer>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
