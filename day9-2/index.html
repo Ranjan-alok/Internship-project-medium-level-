@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Hospital appointment dashboard with instant search and filters.">
+  <title>CarePoint | Appointment Dashboard</title>
+  <link rel="stylesheet" href="src/styles.css">
+  <script src="src/config.js" defer></script>
+  <script src="src/data.js" defer></script>\n  <script src="src/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="CarePoint home"><span class="brand-mark">✚</span><span>CarePoint <small>HOSPITAL</small></span></a>
+    <div class="top-actions"><span class="live-dot"></span><span>Dashboard</span><span class="avatar" aria-label="Administrator">AD</span></div>
+  </header>
+  <main class="shell">
+    <section class="page-heading">
+      <div><p class="eyebrow">OVERVIEW / APPOINTMENTS</p><h1>Appointment dashboard</h1><p class="muted">Monitor and manage today's patient appointments.</p></div>
+      <div class="date-chip" id="todayLabel">Today</div>
+    </section>
+    <section class="stats" aria-label="Appointment summary">
+      <article class="stat-card"><span class="stat-label">Total appointments</span><strong id="totalCount">0</strong><span class="stat-note">In current view</span></article>
+      <article class="stat-card"><span class="stat-label">Confirmed</span><strong id="confirmedCount">0</strong><span class="stat-note positive">Ready for consultation</span></article>
+      <article class="stat-card"><span class="stat-label">Pending</span><strong id="pendingCount">0</strong><span class="stat-note">Awaiting confirmation</span></article>
+      <article class="stat-card"><span class="stat-label">Cancelled</span><strong id="cancelledCount">0</strong><span class="stat-note">Cancelled bookings</span></article>
+    </section>
+    <section class="panel">
+      <div class="panel-heading"><div><h2>Appointments</h2><p class="muted">Search and filter records instantly.</p></div><span class="result-count" id="resultCount" aria-live="polite">0 results</span></div>
+      <div class="filters">
+        <label class="search-field"><span class="sr-only">Search patients</span><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Search patient, ID or doctor…" autocomplete="off"></label>
+        <label><span class="sr-only">Filter department</span><select id="departmentFilter"><option value="">All departments</option></select></label>
+        <label><span class="sr-only">Filter status</span><select id="statusFilter"><option value="">All statuses</option><option>Confirmed</option><option>Pending</option><option>Cancelled</option></select></label>
+        <label><span class="sr-only">Filter date</span><input id="dateFilter" type="date" aria-label="Filter by date"></label>
+        <button id="resetButton" class="reset-btn" type="button">Reset filters</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Patient</th><th>Doctor</th><th>Department</th><th>Date &amp; time</th><th>Status</th><th>Appointment ID</th></tr></thead>
+          <tbody id="appointmentsBody"></tbody>
+        </table>
+        <div class="empty-state" id="emptyState" hidden><span>⌕</span><strong>No appointments found</strong><p>Try changing or clearing your filters.</p></div>
+      </div>
+      <footer class="table-footer"><span id="showingText">Showing 0 appointments</span><span>Updates as you type <span class="live-dot"></span></span></footer>
+    </section>
+    <p class="footnote">Demo data only. This dashboard does not store or transmit patient information.</p>
+  </main>
+</body>
+</html>

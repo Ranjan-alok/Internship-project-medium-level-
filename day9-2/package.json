@@ -1,0 +1,14 @@
+{
+  "name": "carepoint-appointment-dashboard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Vanilla JavaScript hospital appointment dashboard with real-time filters",
+  "scripts": {
+    "test": "node --test",
+    "benchmark": "node tests/benchmark.js",
+    "serve": "npx --yes serve ."
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
