@@ -1,0 +1,572 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f8fc">
+  <meta name="description" content="CarePoint hospital appointment dashboard demo. Manage appointments with a calm, accessible interface.">
+
+  <title>CarePoint — Appointment Dashboard</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Correct relative CSS path -->
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Correct relative JavaScript path -->
+  <script type="module" src="app.js"></script>
+</head>
+
+<body>
+  <div class="app-shell">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+
+      <a class="brand" href="#overview" aria-label="CarePoint home">
+        <span class="brand-mark">✚</span>
+        <span>care<span class="brand-light">point</span></span>
+      </a>
+
+      <div class="clinic-switcher">
+        <div class="clinic-icon">CP</div>
+        <div>
+          <strong>CarePoint Clinic</strong>
+          <small>Central branch</small>
+        </div>
+        <span class="chevron">⌄</span>
+      </div>
+
+      <p class="nav-label">WORKSPACE</p>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-item active" href="#overview">
+          <span>▦</span> Overview
+        </a>
+
+        <a class="nav-item" href="#appointments">
+          <span>▤</span> Appointments
+          <span class="nav-count" id="navCount">8</span>
+        </a>
+
+        <a class="nav-item" href="#doctors">
+          <span>♙</span> Doctors
+        </a>
+
+        <a class="nav-item" href="#patients">
+          <span>♧</span> Patients
+        </a>
+      </nav>
+
+      <p class="nav-label management-label">MANAGEMENT</p>
+
+      <nav class="main-nav" aria-label="Management">
+        <a class="nav-item" href="#reports">
+          <span>▥</span> Reports
+        </a>
+
+        <a class="nav-item" href="#settings">
+          <span>⚙</span> Settings
+        </a>
+      </nav>
+
+      <div class="sidebar-bottom">
+
+        <div class="help-card">
+          <div class="help-icon">?</div>
+          <strong>Need a hand?</strong>
+          <p>Our support team is always here for you.</p>
+
+          <button id="supportBtn" class="text-button">
+            Contact support <span>↗</span>
+          </button>
+        </div>
+
+        <div class="profile-row">
+          <div class="avatar avatar-admin">AM</div>
+
+          <div>
+            <strong>Alex Morgan</strong>
+            <small>Administrator</small>
+          </div>
+
+          <button class="icon-button" aria-label="Profile menu">···</button>
+        </div>
+
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content" id="overview">
+
+      <!-- Top Navigation -->
+      <header class="topbar">
+
+        <button
+          class="icon-button mobile-menu"
+          id="menuToggle"
+          aria-label="Open navigation"
+          aria-expanded="false"
+        >
+          ☰
+        </button>
+
+        <div class="breadcrumbs">
+          Workspace <span>/</span> <strong>Overview</strong>
+        </div>
+
+        <div class="top-actions">
+          <span class="today-label" id="todayLabel"></span>
+
+          <button
+            class="icon-button notification-button"
+            id="notificationBtn"
+            aria-label="Notifications"
+          >
+            ♧<i></i>
+          </button>
+
+          <div class="avatar avatar-admin top-avatar">AM</div>
+        </div>
+
+      </header>
+
+      <!-- Page Heading -->
+      <section class="page-heading">
+
+        <div>
+          <p class="eyebrow" id="welcomeDate">
+            MONDAY, 15 DECEMBER 2026
+          </p>
+
+          <h1>
+            Good morning, Alex <span class="wave">✦</span>
+          </h1>
+
+          <p class="subheading">
+            Here’s what’s happening at your clinic today.
+          </p>
+        </div>
+
+        <button class="primary-button" id="newAppointmentBtn">
+          <span>＋</span> New appointment
+        </button>
+
+      </section>
+
+      <!-- Statistics -->
+      <section class="stats-grid" aria-label="Appointment statistics">
+
+        <article class="stat-card">
+          <div class="stat-top">
+            <span>Total appointments</span>
+            <span class="stat-icon blue">▤</span>
+          </div>
+
+          <div class="stat-value" id="totalStat">08</div>
+
+          <div class="stat-foot">
+            <span class="trend positive">↗ 12.8%</span>
+            <span>vs. last week</span>
+          </div>
+
+          <div class="mini-bars" aria-hidden="true">
+            <i></i><i></i><i></i><i></i>
+            <i></i><i></i><i></i><i></i>
+            <i></i><i></i><i></i><i></i>
+          </div>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-top">
+            <span>Confirmed</span>
+            <span class="stat-icon green">✓</span>
+          </div>
+
+          <div class="stat-value" id="confirmedStat">05</div>
+
+          <div class="stat-foot">
+            <span class="trend positive">↗ 8.2%</span>
+            <span>vs. last week</span>
+          </div>
+
+          <div class="progress-track">
+            <span class="progress-green" id="confirmedProgress"></span>
+          </div>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-top">
+            <span>Pending approval</span>
+            <span class="stat-icon amber">◷</span>
+          </div>
+
+          <div class="stat-value" id="pendingStat">02</div>
+
+          <div class="stat-foot">
+            <span class="trend neutral">Needs attention</span>
+            <span>Awaiting response</span>
+          </div>
+
+          <div class="progress-track">
+            <span class="progress-amber" id="pendingProgress"></span>
+          </div>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-top">
+            <span>Available doctors</span>
+            <span class="stat-icon violet">♙</span>
+          </div>
+
+          <div class="stat-value">
+            12<span class="value-unit">/ 15</span>
+          </div>
+
+          <div class="stat-foot">
+            <span class="trend positive">● 12 on duty</span>
+            <span>3 unavailable</span>
+          </div>
+
+          <div class="doctor-dots">
+            <i></i><i></i><i></i><i></i>
+            <i></i><i></i><i></i><i></i>
+            <i></i><i></i><i></i><i></i>
+          </div>
+        </article>
+
+      </section>
+
+      <!-- Main Dashboard Grid -->
+      <section class="content-grid">
+
+        <!-- Appointments -->
+        <div class="panel appointments-panel" id="appointments">
+
+          <div class="panel-heading">
+            <div>
+              <h2>Appointments</h2>
+              <p>Keep track of your clinic schedule.</p>
+            </div>
+
+            <button class="subtle-button" id="exportBtn">
+              Export <span>↓</span>
+            </button>
+          </div>
+
+          <!-- Search and Filters -->
+          <div class="toolbar">
+
+            <label class="search-box">
+              <span>⌕</span>
+
+              <input
+                id="searchInput"
+                type="search"
+                placeholder="Search patient or doctor..."
+                aria-label="Search appointments"
+              >
+            </label>
+
+            <select id="statusFilter" aria-label="Filter by status">
+              <option value="all">All status</option>
+              <option>Confirmed</option>
+              <option>Pending</option>
+              <option>Cancelled</option>
+            </select>
+
+            <select id="departmentFilter" aria-label="Filter by department">
+              <option value="all">All departments</option>
+              <option>Cardiology</option>
+              <option>Neurology</option>
+              <option>Dermatology</option>
+              <option>Orthopedics</option>
+              <option>Pediatrics</option>
+              <option>General</option>
+            </select>
+
+          </div>
+
+          <!-- Appointment Table -->
+          <div class="table-wrap">
+
+            <table>
+              <thead>
+                <tr>
+                  <th>PATIENT</th>
+                  <th>DOCTOR</th>
+                  <th>DATE &amp; TIME</th>
+                  <th>DEPARTMENT</th>
+                  <th>STATUS</th>
+                  <th></th>
+                </tr>
+              </thead>
+
+              <tbody id="appointmentRows"></tbody>
+            </table>
+
+            <div class="empty-state" id="emptyState" hidden>
+              <div>⌕</div>
+              <strong>No appointments found</strong>
+              <p>Try adjusting your search or filters.</p>
+
+              <button class="text-button" id="clearFiltersBtn">
+                Clear filters
+              </button>
+            </div>
+
+          </div>
+
+          <div class="table-footer">
+            <span id="resultCount">Showing 8 appointments</span>
+
+            <button class="text-button" id="resetDemoBtn">
+              Reset demo data ↺
+            </button>
+          </div>
+
+        </div>
+
+        <!-- Right Column -->
+        <aside class="right-column">
+
+          <section class="panel schedule-panel">
+
+            <div class="panel-heading">
+              <div>
+                <h2>Today’s schedule</h2>
+                <p id="scheduleDate">Your upcoming consultations</p>
+              </div>
+
+              <button
+                class="icon-button more-button"
+                aria-label="More schedule options"
+              >
+                ···
+              </button>
+            </div>
+
+            <div class="schedule-list" id="scheduleList"></div>
+
+            <button class="view-all-button" id="viewAllBtn">
+              View all appointments <span>→</span>
+            </button>
+
+          </section>
+
+          <section class="tip-card">
+
+            <div class="tip-art">✧</div>
+
+            <div class="tip-content">
+              <span>CAREPOINT INSIGHT</span>
+
+              <h3>A little care goes a long way.</h3>
+
+              <p>
+                Send appointment reminders to help patients feel
+                prepared for their visit.
+              </p>
+
+              <button id="reminderBtn">
+                Explore reminders <span>→</span>
+              </button>
+            </div>
+
+          </section>
+
+        </aside>
+
+      </section>
+
+      <!-- Footer -->
+      <footer class="footer">
+        <span>© 2026 CarePoint Clinic. Made with care.</span>
+
+        <span>
+          <i></i> All systems operational
+        </span>
+      </footer>
+
+    </main>
+  </div>
+
+  <!-- Appointment Modal -->
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+
+    <section
+      class="modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modalTitle"
+    >
+
+      <div class="modal-header">
+        <div>
+          <span class="modal-kicker">APPOINTMENT DETAILS</span>
+          <h2 id="modalTitle">New appointment</h2>
+        </div>
+
+        <button
+          class="icon-button"
+          id="closeModalBtn"
+          aria-label="Close dialog"
+        >
+          ×
+        </button>
+      </div>
+
+      <form id="appointmentForm" novalidate>
+
+        <div class="form-grid">
+
+          <label class="form-field full">
+            Patient name
+
+            <input
+              name="patient"
+              maxlength="60"
+              placeholder="e.g. Olivia Rhye"
+              required
+              autocomplete="name"
+            >
+
+            <small class="field-error" data-error="patient"></small>
+          </label>
+
+          <label class="form-field">
+            Email address
+
+            <input
+              name="email"
+              type="email"
+              maxlength="120"
+              placeholder="patient@example.com"
+              required
+              autocomplete="email"
+            >
+
+            <small class="field-error" data-error="email"></small>
+          </label>
+
+          <label class="form-field">
+            Phone number
+
+            <input
+              name="phone"
+              type="tel"
+              maxlength="16"
+              placeholder="+91 98765 43210"
+              required
+              autocomplete="tel"
+            >
+
+            <small class="field-error" data-error="phone"></small>
+          </label>
+
+          <label class="form-field">
+            Doctor
+
+            <select name="doctor" required>
+              <option value="">Select doctor</option>
+              <option>Dr. Emily Carter</option>
+              <option>Dr. James Wilson</option>
+              <option>Dr. Sophia Patel</option>
+              <option>Dr. Daniel Kim</option>
+              <option>Dr. Aisha Khan</option>
+            </select>
+
+            <small class="field-error" data-error="doctor"></small>
+          </label>
+
+          <label class="form-field">
+            Department
+
+            <select name="department" required>
+              <option value="">Select department</option>
+              <option>Cardiology</option>
+              <option>Neurology</option>
+              <option>Dermatology</option>
+              <option>Orthopedics</option>
+              <option>Pediatrics</option>
+              <option>General</option>
+            </select>
+
+            <small class="field-error" data-error="department"></small>
+          </label>
+
+          <label class="form-field">
+            Date
+
+            <input name="date" type="date" required>
+
+            <small class="field-error" data-error="date"></small>
+          </label>
+
+          <label class="form-field">
+            Time
+
+            <select name="time" required>
+              <option value="">Select time</option>
+              <option>09:00 AM</option>
+              <option>10:30 AM</option>
+              <option>11:30 AM</option>
+              <option>01:00 PM</option>
+              <option>02:30 PM</option>
+              <option>04:00 PM</option>
+            </select>
+
+            <small class="field-error" data-error="time"></small>
+          </label>
+
+        </div>
+
+        <div class="modal-actions">
+          <button
+            type="button"
+            class="subtle-button"
+            id="cancelModalBtn"
+          >
+            Cancel
+          </button>
+
+          <button
+            type="submit"
+            class="primary-button"
+            id="saveAppointmentBtn"
+          >
+            Book appointment <span>→</span>
+          </button>
+        </div>
+
+      </form>
+    </section>
+  </div>
+
+  <!-- Toast Notifications -->
+  <div
+    class="toast-region"
+    id="toastRegion"
+    aria-live="polite"
+    aria-atomic="false"
+  ></div>
+
+  <!-- Loading Overlay -->
+  <div
+    class="loading-overlay"
+    id="loadingOverlay"
+    aria-hidden="true"
+  >
+    <div class="loading-card">
+      <span class="loader"></span>
+      <strong>Updating your workspace</strong>
+      <small>Just a moment…</small>
+    </div>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "appName": "CarePoint",
+  "port": 4173,
+  "host": "0.0.0.0",
+  "defaultDoctor": "Any doctor",
+  "appointmentStatuses": ["Confirmed", "Pending", "Cancelled"],
+  "toastDurationMs": 3600,
+  "loadingMinimumMs": 420,
+  "maxAppointments": 5000,
+  "allowDemoReset": true
+}

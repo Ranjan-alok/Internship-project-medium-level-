@@ -1,0 +1,16 @@
+{
+  "name": "hospital-appointment-booking-day10",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Polished, responsive hospital appointment dashboard with micro-interactions and zero-dependency Node server.",
+  "type": "module",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test",
+    "test:watch": "node --test --watch",
+    "check": "node --check server.js && node --check src/js/app.js && node --test",
+    "benchmark": "node scripts/benchmark.js"
+  }
+}
