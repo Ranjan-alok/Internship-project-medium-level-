@@ -1,0 +1,120 @@
+/* CarePoint responsive layer — mobile-first.
+   Base styles target small touch screens; min-width queries enhance larger layouts. */
+:root { --tap-size: 44px; }
+html { scroll-padding-top: 76px; }
+body { min-width: 320px; }
+.wrap { width: min(100% - 32px, 1140px); }
+header { height: 68px; }
+.nav { gap: 12px; }
+.logo { font-size: 1.08rem; }
+.menu {
+  display: inline-grid;
+  place-items: center;
+  min-width: var(--tap-size);
+  min-height: var(--tap-size);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--mint);
+  color: var(--teal);
+  font: inherit;
+  font-size: 1.2rem;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+nav {
+  display: none;
+  position: absolute;
+  top: 67px;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  padding: 16px;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  background: var(--white);
+  border-bottom: 1px solid var(--line);
+  box-shadow: 0 12px 25px #123a3215;
+}
+nav.open { display: flex; }
+nav a { display: flex; align-items: center; min-height: var(--tap-size); }
+nav .btn { justify-content: center; }
+.hero-grid { min-height: 0; grid-template-columns: minmax(0, 1fr); gap: 12px; padding-block: 42px 20px; }
+.hero h1 { font-size: clamp(2.65rem, 11vw, 3.6rem); letter-spacing: -1.3px; }
+.lead { font-size: 1rem; }
+.actions { align-items: stretch; flex-wrap: wrap; gap: 12px; }
+.btn { min-height: var(--tap-size); padding: 12px 16px; touch-action: manipulation; }
+.plain { display: inline-flex; align-items: center; min-height: var(--tap-size); }
+.hero-art { height: 285px; transform: scale(.78); transform-origin: top center; margin: 0 -30px -45px; }
+.stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 10px; padding-block: 20px; }
+.stats-grid div, .stats-grid div:first-child { padding: 0 8px; border: 0; }
+.section { padding-block: 58px; }
+.heading { display: block; margin-bottom: 24px; }
+.heading > p { margin-top: 12px; }
+.cards { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.cards article { padding: 20px; }
+.cards p { min-height: 0; }
+.doctor-grid { grid-template-columns: minmax(0, 1fr); }
+.appointment { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+.appoint-copy { padding-top: 0; }
+form { min-width: 0; padding: 22px 16px; }
+.form-grid { grid-template-columns: minmax(0, 1fr); }
+.field input, .field select, .field textarea { min-height: var(--tap-size); font-size: 16px; }
+.submit { min-height: 48px; }
+.closing-inner, .foot { align-items: flex-start; flex-direction: column; }
+.closing h2 { font-size: clamp(1.8rem, 8vw, 2.4rem); }
+
+/* Touch devices should not depend on hover to reveal information or actions. */
+@media (hover: none), (pointer: coarse) {
+  .btn:hover { background: var(--teal); }
+  .cards article:hover, .doctor-grid article:hover { transform: none; box-shadow: none; }
+  nav a, .cards a, .plain, button, input, select, textarea { -webkit-tap-highlight-color: transparent; }
+  .cards a { display: inline-flex; align-items: center; min-height: var(--tap-size); }
+}
+
+/* Hover effects are enhancements for mouse/trackpad users only. */
+@media (hover: hover) and (pointer: fine) {
+  .btn { transition: background-color .18s ease, transform .18s ease; }
+  .btn:hover { background: var(--dark); transform: translateY(-1px); }
+  .cards article { transition: border-color .18s ease, transform .18s ease, box-shadow .18s ease; }
+  .cards article:hover { border-color: #a9cbbd; transform: translateY(-3px); box-shadow: 0 12px 28px #174b3c12; }
+  nav a:not(.btn):hover, .cards a:hover, .plain:hover { color: var(--coral); }
+}
+
+@media (min-width: 40.7rem) {
+  .wrap { width: min(100% - 40px, 1140px); }
+  .hero-grid { grid-template-columns: 1fr 1fr; gap: 24px; padding-block: 48px; }
+  .hero h1 { font-size: clamp(3rem, 6vw, 3.8rem); }
+  .hero-art { height: 350px; transform: scale(.88); margin: 0 -15px -10px; }
+  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .doctor-grid { grid-template-columns: minmax(0, 1fr); }
+  .form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .heading { display: flex; align-items: end; }
+  .heading > p { margin-top: 0; }
+  .closing-inner, .foot { flex-direction: row; align-items: center; }
+}
+
+@media (min-width: 56.3rem) {
+  header { height: 78px; }
+  .logo { font-size: 1.3rem; }
+  .menu { display: none; }
+  nav { display: flex; position: static; flex-direction: row; align-items: center; gap: 30px; padding: 0; border: 0; box-shadow: none; }
+  nav a { min-height: auto; }
+  .hero-grid { min-height: 570px; grid-template-columns: 1.05fr .95fr; gap: 35px; padding-block: 55px; }
+  .hero h1 { font-size: clamp(3.1rem, 5.5vw, 4.8rem); }
+  .hero-art { height: 420px; transform: none; margin: 0; }
+  .stats-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; padding-block: 24px; }
+  .stats-grid div { padding: 0 22px; border-right: 1px solid var(--line); }
+  .stats-grid div:first-child { padding-left: 0; }
+  .stats-grid div:last-child { border: 0; }
+  .section { padding-block: 90px; }
+  .cards { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .doctor-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .appointment { grid-template-columns: .8fr 1.2fr; gap: 65px; }
+  .appoint-copy { padding-top: 25px; }
+  form { padding: 30px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
