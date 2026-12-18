@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7f7f4" />
+    <meta name="description" content="Explore thoughtfully selected everyday essentials." />
+    <link rel="stylesheet" href="./src/style.css" />
+    <title>Northstar — Product Catalogue</title>
+  </head>
+  <body>
+    <div id="app">
+      <header class="site-header">
+        <a class="brand" href="#" aria-label="Northstar home">northstar<span>.</span></a>
+        <nav aria-label="Main navigation"><a href="#catalogue">Shop</a><a href="#story">Our story</a></nav>
+        <a class="bag" href="#catalogue" aria-label="Shopping bag">Bag <span id="bag-count">0</span></a>
+      </header>
+      <main>
+        <section class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow">THE EVERYDAY EDIT · 2026</p>
+            <h1>Good things.<br><em>Better living.</em></h1>
+            <p class="hero-subtitle">Useful objects, considered design, and little upgrades that make every day feel better.</p>
+            <a class="primary-link" href="#catalogue">Explore the collection <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="hero-art" role="img" aria-label="Minimal still life of home and lifestyle essentials">
+            <div class="art-sun"></div><div class="art-vase"></div><div class="art-book"></div><div class="art-orb"></div>
+            <span class="art-caption">OBJECTS FOR A LIFE WELL LIVED</span>
+          </div>
+        </section>
+        <section class="catalogue-section" id="catalogue">
+          <div class="section-heading">
+            <div><p class="eyebrow">CURATED FOR YOU</p><h2>The collection</h2></div>
+            <p id="result-count" class="result-count" aria-live="polite">Loading products…</p>
+          </div>
+          <div class="toolbar">
+            <label class="search-wrap"><span class="sr-only">Search products</span><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search the collection…" maxlength="80" autocomplete="off"></label>
+            <label class="filter-label"><span class="sr-only">Filter by category</span><select id="category"><option value="all">All categories</option></select></label>
+            <label class="filter-label"><span class="sr-only">Sort products</span><select id="sort"><option value="featured">Featured</option><option value="price-asc">Price: low to high</option><option value="price-desc">Price: high to low</option><option value="name">Name: A to Z</option></select></label>
+          </div>
+          <div id="product-grid" class="product-grid" aria-live="polite"></div>
+          <div class="pagination"><button id="load-more" class="load-more" type="button">Load more</button><p id="page-status"></p></div>
+        </section>
+        <section class="story" id="story"><p class="eyebrow">LESS, BUT LOVELIER</p><h2>Made to be used.<br><em>Made to be kept.</em></h2><p>We believe the best things earn their place in your everyday routine.</p></section>
+      </main>
+      <footer><a class="brand" href="#">northstar<span>.</span></a><p>Thoughtful finds for everyday life.</p><small>© 2026 Northstar Studio</small></footer>
+    </div>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
